@@ -1,0 +1,168 @@
+
+body {
+  background-color: #f5f5f5;
+
+  background-image: radial-gradient(#ebebeb 9px,transparent 9px);
+
+  background-size: 20px 20px;
+}
+
+.dot-parent {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#dot-canvas {
+  
+  position: fixed;
+  /*shorthand for setting top, right, bottom and left*/
+  inset: 0;
+  pointer-events: none;
+  background-size: 20px 20px; 
+}
+
+.dot {
+  display: inline-block;
+  width: 19px;
+  height: 19px;
+  background-color: red;
+  border-radius: 50%;
+  position: absolute;
+ 
+}
+
+
+
+/*
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Pixelify Sans", sans-serif;
+  background: black;
+  color: white;
+  line-height: 1.6;
+}
+
+h2 {
+  font-size: 4rem;
+}
+p {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 2rem;
+}
+
+/* fixed background video 
+#bg-vid {
+  position: fixed; 
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+  z-index: -1; 
+}
+
+/* header and navigation 
+
+/*header
+#head-nav {
+  position: relative; 
+  z-index: 1; 
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;
+  padding: 20px 50px;
+  background: rgba(0,0,0,1); 
+}
+/*navigation
+#home {
+  font-size: 12rem;
+  color: white;
+  text-decoration: none;
+}
+
+.nav ul {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 400;
+  transition: color 0.3s;
+}
+
+.nav ul li a:hover {
+  padding: 3px;
+  color: purple;
+  background-color: #adb5bd;
+}
+
+/* sectons
+#hero-spacer {
+  height: 100vh; /* space to allow hero video to play
+}
+
+.section { 
+  top: 0;
+  position: relative;
+  min-height: 100vh;
+  padding: 50px 50px;
+  background-color: black;
+  display: flex;
+  font-size: 3rem;
+}
+
+.sectionVideo {
+  width: 100%;       
+  max-height: 700px;  
+  object-fit: cover;  
+  display: block;   
+  margin-top: 20px;   
+  border-radius: 8px; 
+}
+
+.section > div { 
+  padding-right: 40px;
+}
+
+#why-uni {
+  object-fit: cover;
+}
+
+/* Responsive 
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+  }
+
+  .nav ul {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+
+/* toggle 
+body.light .section {
+  background-color: white;
+  color: black;
+}*/
