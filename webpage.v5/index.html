@@ -1,130 +1,74 @@
+
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>XR Portfolio Journey</title>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
 
-  
-  <div class="dot-parent">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>gbodhie</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&display=swap" rel="stylesheet">
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+>
+
+  <script src="script.js" defer></script>
+</head>
+
+<body class="intro">
+
   <canvas id="dot-canvas"></canvas>
-  
+
+  <!-- Navbar -->
+  <nav class="navbar">
+<div>
+    <a href="index.html" class="nav-logo">gbodhie</a>
+</div>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="nav-links" id="nav-links">
+  <a href="YOUR-INSTAGRAM-URL" target="_blank" aria-label="Instagram">
+    <i class="fa-brands fa-instagram"></i>
+  </a>
+
+  <a href="YOUR-LINKEDIN-URL" target="_blank" aria-label="LinkedIn">
+    <i class="fa-brands fa-linkedin-in"></i>
+  </a>
+
+  <a href="YOUR-GITHUB-URL" target="_blank" aria-label="GitHub">
+    <i class="fa-brands fa-github"></i>
+  </a>
 </div>
 
-<!-- fixed background video
-  <video id="bg-vid" autoplay muted loop playsinline>
-    <source src="assets/loader.mp4" type="video/mp4">
-  </video>
+  </nav>
 
-header and navigation container
-  <div id="head-nav">
-    <header id="header">
-      <a href="#" id="home">temi</a> 
-      
-      reference 
-      <button id="toggleBtn">Toggle view</button>
-      <nav class="nav">
-        <ul>
-          <li><a href="#about">about</a></li>
-          <li><a href="#why-uni">why Uni?</a></li>
-          <li><a href="#studies">studies</a></li>
-          <li><a href="#my-plan">My Plan</a></li>
-          <li><a href="#current-work">Current Work</a></li>
-          <li><a href="#summary">summary</a></li>
-          <li><a href="#contact">contact</a></li>
-        </ul>
-      </nav>
-    </header>
+  <main>
 
-sections container
-    <div id="hero-spacer"></div> 
+    <!-- Landing page -->
+    <section id="home" class="landing">
+
+      <div class="landing-links">
+        <a href="software.html">SOFTWARE</a>
+        <a href="software.html">IMMERSIVE</a>        
+        <a href="#immersive">EVERYDAYS</a>
+        <a href="#about">ABOUT</a>
+        <a href="#contact">CONTACT</a>
+      </div>
+
     
-    empty spacer 
 
-  about
-    <section class="section" id="about">
-      <div>
-        <h1>About</h2>
-        <p>Born and raised in East London, I am a multi-disciplinary artist currently exploring Immersive technology.<br>My creative practice is focused around storytelling and draws on philpsophy, mythology and perspective<br><br>"Bethbot"<br>Stop Animation<br>Hover over image to see work >>> </p>
-
-      </div>
-      <video class="sectionVideo" muted loop playsinline preload="metadata">
-          <source src="assets/stop_motion1.mp4" type="video/mp4">
-      </video> 
-       
-    </section>
-    
-  why uni?
-    <section class="section" id="why-uni">
-      
-      <div>
-        <h2>Why Uni</h2>
-        <p>Having experienced the transformative nature of virtual reality, I would like to see what storytelling would look like in that medium, but due to the steep learning curve, I believe further education is the best way to go to obtain knowledge<br><br>"Carrots"<br>Experimental storytelling<br>Hover over image to see work >>> </p>
-      </div>  
-      <video class="sectionVideo" muted loop playsinline preload="metadata">
-          <source src="assets/carrots.mp4" type="video/mp4">
-      </video> 
-    </section>  
-
- studies
-    <section class="section" id="studies">
-      <div>
-        <h2>Studies</h2>
-        <p>Having experienced VR, I can see there is a steep learning curve, and I believe further education is the best way to get technical knowledge.</p>
-      </div>   
-      <video class="sectionVideo" muted loop playsinline preload="metadata">
-        <source src="assets/documentary.mp4" type="video/mp4">
-      </video>
-    </section>
-
-    my plan
-    <section class="section" id="my-plan">
-      
-      <div>
-        <h2>My Plan</h2>
-        <p>My goal is an industry standard portfolio that demonstrates my technical, creative and design skills. I intend to do that through small collaborative projects to build up my skillset</p>
-      </div>
-      <video class="sectionVideo" muted loop playsinline preload="metadata">
-          <source src="assets/cactus.mp4" type="video/mp4">
-      </video>
-    </section>
-
-   current work
-    <section class="section" id="current-work">
-      <div>
-        <h2>Current Work</h2>
-        <p>Currently I am auditing Vr classes and attempting small projects in Unity. I am also developing a python turtle blog, where I post my creations weekly. </p>
-      </div>
-      <video class="sectionVideo" muted loop playsinline preload="metadata">
-          <source src="assets/angel.mp4" type="video/mp4">  
-      </video>
-    </section>
-
-  summary
-    <section class="section" id="summary">
-      <div>
-        <h2>Summary</h2>
-        <p>I would like to network with instructors of peers who are interested in storytelling, immersive technologies or creatives in general.  </p>
-      </div>
-      <video class="sectionVideo" muted loop playsinline preload="metadata">
-        <source src="assets/loader 2.mp4" type="video/mp4">  
-    </video>
-    </section>
- contact
-<footer class="section" id="contact">
-  <div>
-    <h2>Contact</h2>
-    <div>
-      <p>EMAIL: takin003@campus.goldsmiths.ac.uk</p>
-    </div>
- </div> 
-</footer>-->
-    
-<script src="script.js" defer></script>
+  </main>
 
 </body>
 </html>

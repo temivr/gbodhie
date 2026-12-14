@@ -1,168 +1,258 @@
 
-body {
-  background-color: #f5f5f5;
-
-  background-image: radial-gradient(#ebebeb 9px,transparent 9px);
-
-  background-size: 20px 20px;
-}
-
-.dot-parent {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-
-#dot-canvas {
-  
-  position: fixed;
-  /*shorthand for setting top, right, bottom and left*/
-  inset: 0;
-  pointer-events: none;
-  background-size: 20px 20px; 
-}
-
-.dot {
-  display: inline-block;
-  width: 19px;
-  height: 19px;
-  background-color: red;
-  border-radius: 50%;
-  position: absolute;
- 
-}
-
-
-
-/*
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: "Pixelify Sans", sans-serif;
-  background: black;
-  color: white;
-  line-height: 1.6;
+  min-height: 100vh;
+  background: #ffffff;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
 }
 
-h2 {
-  font-size: 4rem;
-}
-p {
-  font-family: 'Times New Roman', Times, serif;
-  font-size: 2rem;
+/* Dotted background */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-color: #f5f5f5;
+  background-image: radial-gradient(#ebebeb 9px, transparent 9px);
+  background-size: 20px 20px;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  pointer-events: none;
+  z-index: -1;
 }
 
-/* fixed background video 
-#bg-vid {
-  position: fixed; 
-  top: 0;
-  left: 0;
+body.show-site::before {
+  opacity: 1;
+}
+
+/* Canvas logo animation */
+
+#dot-canvas {
+  display: block;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Navbar */
+
+.navbar {
   width: 100%;
-  height: 100%;
-  object-fit: cover; 
-  z-index: -1; 
-}
-
-/* header and navigation 
-
-/*header
-#head-nav {
-  position: relative; 
-  z-index: 1; 
-}
-
-header {
+  height: 100px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
-  z-index: 1000;
-  display: flex;
-  justify-content: space-between; 
-  align-items: center;
-  padding: 20px 50px;
-  background: rgba(0,0,0,1); 
-}
-/*navigation
-#home {
-  font-size: 12rem;
-  color: white;
-  text-decoration: none;
+  z-index: 20;
+  border-radius: 15px;
+
+  opacity: 0;
+  transform: translateY(-20px);
+
+  transition:
+    opacity 1.2s ease,
+    transform 1.2s ease;
 }
 
-.nav ul {
-  display: flex;
-  gap: 30px;
-  list-style: none;
+body.show-site .navbar {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-.nav ul li a {
-  color: white;
+/* Logo text */
+
+.nav-logo {
+  color: #222222;
   text-decoration: none;
+  font-size: 4rem;
   font-weight: 400;
-  transition: color 0.3s;
+  font-family: "Bitcount Grid Double", system-ui;
 }
 
-.nav ul li a:hover {
-  padding: 3px;
-  color: purple;
-  background-color: #adb5bd;
-}
+/* Navbar links */
 
-/* sectons
-#hero-spacer {
-  height: 100vh; /* space to allow hero video to play
-}
-
-.section { 
-  top: 0;
-  position: relative;
-  min-height: 100vh;
-  padding: 50px 50px;
-  background-color: black;
+.nav-links {
   display: flex;
-  font-size: 3rem;
+  align-items: center;
+  gap: 40px;
 }
 
-.sectionVideo {
-  width: 100%;       
-  max-height: 700px;  
-  object-fit: cover;  
-  display: block;   
-  margin-top: 20px;   
-  border-radius: 8px; 
+.nav-links a {
+  color: #222222;
+  text-decoration: none;
+  font-size: 16px;
+  transition: opacity 0.3s ease;
 }
 
-.section > div { 
-  padding-right: 40px;
+.nav-links a:hover {
+  opacity: 0.5;
 }
 
-#why-uni {
-  object-fit: cover;
+/* Main content */
+
+main {
+  position: relative;
+  z-index: 1;
 }
 
-/* Responsive 
-@media (max-width: 768px) {
-  header {
-    flex-direction: column;
-    gap: 15px;
-    padding: 20px;
+/* Landing page */
+
+.landing {
+  min-height: 100vh;
+  width: 100%;
+  padding: 120px 5% 60px;
+  display: flex;
+  align-items: center;
+}
+
+/* Landing menu links */
+
+.landing-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+
+  opacity: 0;
+  transform: translateY(15px);
+
+  transition:
+    opacity 1.2s ease,
+    transform 1.2s ease;
+}
+
+body.show-site .landing-links {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.landing-links a {
+  color: #222222;
+  text-decoration: none;
+  font-size: clamp(2rem, 6vw, 5rem);
+  font-weight: 400;
+  transition: opacity 0.3s ease;
+}
+
+.landing-links a:hover {
+  opacity: 0.5;
+}
+
+/* Work sections */
+
+.work-section {
+  min-height: 100vh;
+  width: 100%;
+  padding: 120px 5% 60px;
+  scroll-margin-top: 100px;
+}
+
+.work-section h1 {
+  color: #222222;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 400;
+  margin-bottom: 30px;
+}
+
+/* Figma prototypes */
+
+.figma-container {
+  width: 100%;
+  height: 700px;
+  margin-bottom: 60px;
+  overflow: hidden;
+}
+
+.figma-container h2 {
+  padding: 15px 0;
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.figma-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Burger menu */
+
+.burger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  z-index: 30;
+}
+
+.burger span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: #222222;
+  margin: 6px 0;
+  transition: 0.3s;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+
+  .navbar {
+    height: 80px;
+    padding: 0 20px;
   }
 
-  .nav ul {
-    flex-direction: column;
-    gap: 15px;
+  .nav-logo {
+    font-size: 23px;
   }
+
+  .burger {
+    display: block;
+  }
+
+  .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
 }
 
-/* toggle 
-body.light .section {
-  background-color: white;
-  color: black;
-}*/
+.nav-links a {
+  color: #222222;
+  font-size: 20px;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.nav-links a:hover {
+  opacity: 0.5;
+}
+  .landing {
+    padding: 100px 20px 40px;
+  }
+
+  .landing-links {
+    gap: 16px;
+  }
+
+  .work-section {
+    padding: 100px 20px 40px;
+  }
+
+  .figma-container {
+    height: 500px;
+  }
+}
