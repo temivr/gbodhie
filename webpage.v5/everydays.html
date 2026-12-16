@@ -1,0 +1,822 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Everydays | gbodhie</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <script src="script.js" defer></script>
+
+  <style>
+    /* EVERYDAYS PAGE */
+
+    .everydays-page {
+      min-height: 100vh;
+      padding: 100px 5% 40px;
+    }
+
+    .everydays-header {
+      position: sticky;
+      top: 100px;
+      z-index: 10;
+      background: #f5f5f5;
+      padding: 20px 0;
+    }
+
+    .everydays-header h1 {
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 400;
+    }
+
+    .everydays-content {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 40px;
+      align-items: start;
+      min-height: 70vh;
+    }
+
+    /* ACCORDION */
+
+    .everydays-list {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .year-item {
+      width: 100%;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .year-button,
+    .month-button {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: transparent;
+      border: none;
+      color: #111;
+      cursor: pointer;
+      text-align: left;
+      font-family: Arial, sans-serif;
+    }
+
+    .year-button {
+      padding: 20px 0;
+      font-size: 1.2rem;
+    }
+
+    .month-button {
+      padding: 14px 0;
+      font-size: 1rem;
+      color: #555;
+    }
+
+    .year-button i,
+    .month-button i {
+      font-size: 0.7rem;
+      transition: transform 0.25s ease;
+    }
+
+    .year-item.active > .year-button i,
+    .month-item.active > .month-button i {
+      transform: rotate(45deg);
+    }
+
+    .year-content,
+    .month-content {
+      display: none;
+    }
+
+    .year-item.active > .year-content,
+    .month-item.active > .month-content {
+      display: block;
+    }
+
+    .year-content {
+      padding-left: 15px;
+    }
+
+    .month-content {
+      padding-left: 15px;
+    }
+
+    .month-item {
+      width: 100%;
+    }
+
+    .day-item {
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    .day-button {
+      width: 100%;
+      padding: 12px 0;
+      border: none;
+      background: transparent;
+      color: #777;
+      font-family: Arial, sans-serif;
+      font-size: 0.9rem;
+      text-align: left;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .day-button:hover,
+    .day-item.active .day-button {
+      color: #111;
+    }
+
+    /* VERCEL PREVIEW */
+
+    .everydays-preview {
+      width: 100%;
+      height: 75vh;
+      min-height: 500px;
+      position: sticky;
+      top: 150px;
+      background: #fff;
+      overflow: hidden;
+      border: 1px solid #ddd;
+    }
+
+    .everydays-preview iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 600px) {
+
+      .everydays-page {
+        padding: 80px 20px 30px;
+      }
+
+      .everydays-header {
+        top: 80px;
+        padding: 15px 0;
+      }
+
+      .everydays-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .everydays-list {
+        width: 100%;
+      }
+
+      .year-button {
+        padding: 17px 0;
+      }
+
+      .month-button {
+        padding: 13px 0;
+      }
+
+      .day-button {
+        padding: 12px 0;
+      }
+
+      .everydays-preview {
+        position: relative;
+        top: auto;
+        height: 65vh;
+        min-height: 400px;
+        border-radius: 18px;
+        border: 1px solid #ddd;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+      }
+    }
+  </style>
+
+</head>
+
+<body class="show-site">
+
+  <!-- NAVIGATION -->
+
+  <nav class="navbar">
+
+    <a href="index.html" class="nav-logo">gbodhie</a>
+
+    <button class="burger" id="burger" aria-label="Toggle navigation">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="nav-links" id="nav-links">
+
+      <a href="https://www.instagram.com/" class="social-link">
+        <i class="fab fa-instagram"></i>
+      </a>
+
+      <a href="https://www.linkedin.com/" class="social-link">
+        <i class="fab fa-linkedin-in"></i>
+      </a>
+
+      <a href="https://github.com/" class="social-link">
+        <i class="fab fa-github"></i>
+      </a>
+
+      <a href="aframe.html" class="vr-link">VR</a>
+
+    </div>
+
+  </nav>
+
+
+  <!-- EVERYDAYS PAGE -->
+
+  <main class="everydays-page">
+
+    <header class="everydays-header">
+      <h1>EVERYDAYS</h1>
+    </header>
+
+    <section class="everydays-content">
+
+
+      <!-- LEFT: YEAR AND MONTH ACCORDION -->
+
+      <div class="everydays-list">
+
+
+        <!-- 2026 -->
+
+        <div class="year-item active">
+
+          <button class="year-button" aria-expanded="true">
+            <span>2026</span>
+            <i class="fas fa-plus"></i>
+          </button>
+
+          <div class="year-content">
+
+
+            <!-- DECEMBER -->
+
+            <div class="month-item active">
+
+              <button class="month-button" aria-expanded="true">
+                <span>December</span>
+                <i class="fas fa-plus"></i>
+              </button>
+
+              <div class="month-content">
+
+                <div class="day-item active">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-01">
+                    01 — Everyday One
+                  </button>
+                </div>
+
+                <div class="day-item">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-02">
+                    02 — Everyday Two
+                  </button>
+                </div>
+
+                <div class="day-item">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-03">
+                    03 — Everyday Three
+                  </button>
+                </div>
+
+                <div class="day-item">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-04">
+                    04 — Everyday Four
+                  </button>
+                </div>
+
+                <div class="day-item">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-05">
+                    05 — Everyday Five
+                  </button>
+                </div>
+
+                <div class="day-item">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-06">
+                    06 — Everyday Six
+                  </button>
+                </div>
+
+                <div class="day-item">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-07">
+                    07 — Everyday Seven
+                  </button>
+                </div>
+
+                <div class="day-item">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-08">
+                    08 — Everyday Eight
+                  </button>
+                </div>
+
+                <div class="day-item">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-09">
+                    09 — Everyday Nine
+                  </button>
+                </div>
+
+                <div class="day-item">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-10">
+                    10 — Everyday Ten
+                  </button>
+                </div>
+
+                <div class="day-item">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-11">
+                    11 — Everyday Eleven
+                  </button>
+                </div>
+
+                <div class="day-item">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-12">
+                    12 — Everyday Twelve
+                  </button>
+                </div>
+
+                <div class="day-item">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-13">
+                    13 — Everyday Thirteen
+                  </button>
+                </div>
+
+                <div class="day-item">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-14">
+                    14 — Everyday Fourteen
+                  </button>
+                </div>
+
+                <div class="day-item">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-15">
+                    15 — Everyday Fifteen
+                  </button>
+                </div>
+
+                <div class="day-item">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-16">
+                    16 — Everyday Sixteen
+                  </button>
+                </div>
+
+                <div class="day-item">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-17">
+                    17 — Everyday Seventeen
+                  </button>
+                </div>
+
+                <div class="day-item">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-18">
+                    18 — Everyday Eighteen
+                  </button>
+                </div>
+
+                <div class="day-item">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-19">
+                    19 — Everyday Nineteen
+                  </button>
+                </div>
+
+                <div class="day-item">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-20">
+                    20 — Everyday Twenty
+                  </button>
+                </div>
+
+                <div class="day-item">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-21">
+                    21 — Everyday Twenty-One
+                  </button>
+                </div>
+
+                <div class="day-item">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-22">
+                    22 — Everyday Twenty-Two
+                  </button>
+                </div>
+
+                <div class="day-item">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-23">
+                    23 — Everyday Twenty-Three
+                  </button>
+                </div>
+
+                <div class="day-item">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-24">
+                    24 — Everyday Twenty-Four
+                  </button>
+                </div>
+
+                <div class="day-item">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-25">
+                    25 — Everyday Twenty-Five
+                  </button>
+                </div>
+
+                <div class="day-item">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-26">
+                    26 — Everyday Twenty-Six
+                  </button>
+                </div>
+
+                <div class="day-item">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-27">
+                    27 — Everyday Twenty-Seven
+                  </button>
+                </div>
+
+                <div class="day-item">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-28">
+                    28 — Everyday Twenty-Eight
+                  </button>
+                </div>
+
+                <div class="day-item">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-29">
+                    29 — Everyday Twenty-Nine
+                  </button>
+                </div>
+
+                <div class="day-item">
+                  <button class="day-button" data-url="https://your-vercel-project.vercel.app/day-30">
+                    30 — Everyday Thirty
+                  </button>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- 2027 -->
+
+        <div class="year-item">
+
+          <button class="year-button" aria-expanded="false">
+            <span>2027</span>
+            <i class="fas fa-plus"></i>
+          </button>
+
+          <div class="year-content">
+
+            <div class="month-item">
+              <button class="month-button" aria-expanded="false">
+                <span>January</span>
+                <i class="fas fa-plus"></i>
+              </button>
+              <div class="month-content"></div>
+            </div>
+
+            <div class="month-item">
+              <button class="month-button" aria-expanded="false">
+                <span>February</span>
+                <i class="fas fa-plus"></i>
+              </button>
+              <div class="month-content"></div>
+            </div>
+
+            <div class="month-item">
+              <button class="month-button" aria-expanded="false">
+                <span>March</span>
+                <i class="fas fa-plus"></i>
+              </button>
+              <div class="month-content"></div>
+            </div>
+
+            <div class="month-item">
+              <button class="month-button" aria-expanded="false">
+                <span>April</span>
+                <i class="fas fa-plus"></i>
+              </button>
+              <div class="month-content"></div>
+            </div>
+
+            <div class="month-item">
+              <button class="month-button" aria-expanded="false">
+                <span>May</span>
+                <i class="fas fa-plus"></i>
+              </button>
+              <div class="month-content"></div>
+            </div>
+
+            <div class="month-item">
+              <button class="month-button" aria-expanded="false">
+                <span>June</span>
+                <i class="fas fa-plus"></i>
+              </button>
+              <div class="month-content"></div>
+            </div>
+
+            <div class="month-item">
+              <button class="month-button" aria-expanded="false">
+                <span>July</span>
+                <i class="fas fa-plus"></i>
+              </button>
+              <div class="month-content"></div>
+            </div>
+
+            <div class="month-item">
+              <button class="month-button" aria-expanded="false">
+                <span>August</span>
+                <i class="fas fa-plus"></i>
+              </button>
+              <div class="month-content"></div>
+            </div>
+
+            <div class="month-item">
+              <button class="month-button" aria-expanded="false">
+                <span>September</span>
+                <i class="fas fa-plus"></i>
+              </button>
+              <div class="month-content"></div>
+            </div>
+
+            <div class="month-item">
+              <button class="month-button" aria-expanded="false">
+                <span>October</span>
+                <i class="fas fa-plus"></i>
+              </button>
+              <div class="month-content"></div>
+            </div>
+
+            <div class="month-item">
+              <button class="month-button" aria-expanded="false">
+                <span>November</span>
+                <i class="fas fa-plus"></i>
+              </button>
+              <div class="month-content"></div>
+            </div>
+
+            <div class="month-item">
+              <button class="month-button" aria-expanded="false">
+                <span>December</span>
+                <i class="fas fa-plus"></i>
+              </button>
+              <div class="month-content"></div>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- 2028 -->
+
+        <div class="year-item">
+
+          <button class="year-button" aria-expanded="false">
+            <span>2028</span>
+            <i class="fas fa-plus"></i>
+          </button>
+
+          <div class="year-content">
+
+            <div class="month-item">
+              <button class="month-button" aria-expanded="false">
+                <span>January</span>
+                <i class="fas fa-plus"></i>
+              </button>
+              <div class="month-content"></div>
+            </div>
+
+            <div class="month-item">
+              <button class="month-button" aria-expanded="false">
+                <span>February</span>
+                <i class="fas fa-plus"></i>
+              </button>
+              <div class="month-content"></div>
+            </div>
+
+            <div class="month-item">
+              <button class="month-button" aria-expanded="false">
+                <span>March</span>
+                <i class="fas fa-plus"></i>
+              </button>
+              <div class="month-content"></div>
+            </div>
+
+            <div class="month-item">
+              <button class="month-button" aria-expanded="false">
+                <span>April</span>
+                <i class="fas fa-plus"></i>
+              </button>
+              <div class="month-content"></div>
+            </div>
+
+            <div class="month-item">
+              <button class="month-button" aria-expanded="false">
+                <span>May</span>
+                <i class="fas fa-plus"></i>
+              </button>
+              <div class="month-content"></div>
+            </div>
+
+            <div class="month-item">
+              <button class="month-button" aria-expanded="false">
+                <span>June</span>
+                <i class="fas fa-plus"></i>
+              </button>
+              <div class="month-content"></div>
+            </div>
+
+            <div class="month-item">
+              <button class="month-button" aria-expanded="false">
+                <span>July</span>
+                <i class="fas fa-plus"></i>
+              </button>
+              <div class="month-content"></div>
+            </div>
+
+            <div class="month-item">
+              <button class="month-button" aria-expanded="false">
+                <span>August</span>
+                <i class="fas fa-plus"></i>
+              </button>
+              <div class="month-content"></div>
+            </div>
+
+            <div class="month-item">
+              <button class="month-button" aria-expanded="false">
+                <span>September</span>
+                <i class="fas fa-plus"></i>
+              </button>
+              <div class="month-content"></div>
+            </div>
+
+            <div class="month-item">
+              <button class="month-button" aria-expanded="false">
+                <span>October</span>
+                <i class="fas fa-plus"></i>
+              </button>
+              <div class="month-content"></div>
+            </div>
+
+            <div class="month-item">
+              <button class="month-button" aria-expanded="false">
+                <span>November</span>
+                <i class="fas fa-plus"></i>
+              </button>
+              <div class="month-content"></div>
+            </div>
+
+            <div class="month-item">
+              <button class="month-button" aria-expanded="false">
+                <span>December</span>
+                <i class="fas fa-plus"></i>
+              </button>
+              <div class="month-content"></div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- RIGHT: VERCEL PREVIEW -->
+
+      <div class="everydays-preview">
+
+        <iframe
+          id="everyday-preview"
+          src="https://your-vercel-project.vercel.app/day-01"
+          title="Everydays project preview"
+          loading="lazy">
+        </iframe>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ACCORDION AND PREVIEW JAVASCRIPT -->
+
+  <script>
+
+    // ELEMENTS
+
+    const yearItems = document.querySelectorAll(".year-item");
+    const monthItems = document.querySelectorAll(".month-item");
+    const dayItems = document.querySelectorAll(".day-item");
+
+    const everydayPreview = document.getElementById("everyday-preview");
+
+
+    // YEAR ACCORDION
+
+    yearItems.forEach((year) => {
+
+      const button = year.querySelector(":scope > .year-button");
+
+      button.addEventListener("click", () => {
+
+        const isActive = year.classList.contains("active");
+
+        yearItems.forEach((item) => {
+
+          item.classList.remove("active");
+
+          item.querySelector(":scope > .year-button")
+            .setAttribute("aria-expanded", "false");
+
+        });
+
+        if (!isActive) {
+
+          year.classList.add("active");
+
+          button.setAttribute("aria-expanded", "true");
+
+        }
+
+      });
+
+    });
+
+
+    // MONTH ACCORDION
+
+    monthItems.forEach((month) => {
+
+      const button = month.querySelector(":scope > .month-button");
+
+      button.addEventListener("click", () => {
+
+        const isActive = month.classList.contains("active");
+
+        const parentYear = month.closest(".year-item");
+
+        parentYear.querySelectorAll(".month-item").forEach((item) => {
+
+          item.classList.remove("active");
+
+          item.querySelector(":scope > .month-button")
+            .setAttribute("aria-expanded", "false");
+
+        });
+
+        if (!isActive) {
+
+          month.classList.add("active");
+
+          button.setAttribute("aria-expanded", "true");
+
+        }
+
+      });
+
+    });
+
+
+    // DAY SELECTION AND VERCEL PREVIEW
+
+    dayItems.forEach((day) => {
+
+      const button = day.querySelector(".day-button");
+
+      button.addEventListener("click", () => {
+
+        dayItems.forEach((item) => {
+          item.classList.remove("active");
+        });
+
+        day.classList.add("active");
+
+        const pageUrl = button.dataset.url;
+
+        if (pageUrl && everydayPreview) {
+
+          everydayPreview.src = pageUrl;
+
+        }
+
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>
