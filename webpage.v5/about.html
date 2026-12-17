@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>About | gbodhie</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <script src="script.js" defer></script>
+
+
+</head>
+
+<body class="show-site individual-page">
+
+  <!-- NAVIGATION -->
+
+  <nav class="navbar">
+
+  <a href="index.html" class="nav-logo">gbodhie</a>
+
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <div class="nav-links" id="nav-links">
+    <a href="projects.html">Projects</a>
+    <a href="everydays.html">Everydays</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+</nav>
+
+
+  <!-- ABOUT PAGE -->
+
+  <main class="about-page">
+ <header class="software-header">
+      <h1>PROJECTS</h1>
+    </header>
+    <section class="about-content">
+
+      <!-- LEFT: ACCORDION -->
+
+      <div class="about-list">
+
+        <div class="about-item">
+
+          <button
+            class="about-button"
+            type="button"
+            data-section="past"
+            aria-expanded="false">
+
+            <span>Past</span>
+            <i class="fas fa-plus"></i>
+
+          </button>
+
+        </div>
+
+
+        <div class="about-item">
+
+          <button
+            class="about-button"
+            type="button"
+            data-section="present"
+            aria-expanded="false">
+
+            <span>Present</span>
+            <i class="fas fa-plus"></i>
+
+          </button>
+
+        </div>
+
+
+        <div class="about-item">
+
+          <button
+            class="about-button"
+            type="button"
+            data-section="future"
+            aria-expanded="false">
+
+            <span>Future</span>
+            <i class="fas fa-plus"></i>
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- RIGHT: TEXT CONTENT -->
+
+      <div class="about-text-panel">
+
+        <div class="about-text" id="past">
+
+          <h2>Past</h2>
+
+          <p>
+            Add your past experiences, background and the things
+            that have shaped your creative practice here.
+          </p>
+
+        </div>
+
+
+        <div class="about-text" id="present">
+
+          <h2>Present</h2>
+
+          <p>
+            Add what you are currently working on, exploring
+            and developing here.
+          </p>
+
+        </div>
+
+
+        <div class="about-text" id="future">
+
+          <h2>Future</h2>
+
+          <p>
+            Add your future ambitions, collaborations and
+            opportunities you are interested in here.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ACCORDION INTERACTION -->
+
+  <script>
+
+    const aboutButtons = document.querySelectorAll(".about-button");
+    const aboutItems = document.querySelectorAll(".about-item");
+    const aboutSections = document.querySelectorAll(".about-text");
+
+    aboutButtons.forEach(button => {
+
+      button.addEventListener("click", () => {
+
+        const sectionId = button.dataset.section;
+        const selectedSection = document.getElementById(sectionId);
+        const selectedItem = button.closest(".about-item");
+
+        const isAlreadyOpen = selectedItem.classList.contains("active");
+
+        aboutItems.forEach(item => {
+          item.classList.remove("active");
+
+          item.querySelector(".about-button")
+            .setAttribute("aria-expanded", "false");
+        });
+
+        aboutSections.forEach(section => {
+          section.classList.remove("active");
+        });
+
+        if (!isAlreadyOpen) {
+
+          selectedItem.classList.add("active");
+          button.setAttribute("aria-expanded", "true");
+          selectedSection.classList.add("active");
+
+        }
+
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Contact | gbodhie</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <script src="script.js" defer></script>
+
+  <style>
+    .contact-page {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 100px 20px 40px;
+    }
+
+    .contact-email {
+      color: inherit;
+      font-family: Arial, sans-serif;
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      text-decoration: none;
+      text-align: center;
+      transition: opacity 0.3s ease;
+    }
+
+    .contact-email:hover {
+      opacity: 0.6;
+    }
+  </style>
+
+</head>
+
+<body class="show-site individual-page">
+
+  <!-- NAVIGATION -->
+
+  <nav class="navbar">
+
+  <a href="index.html" class="nav-logo">gbodhie</a>
+
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <div class="nav-links" id="nav-links">
+    <a href="projects.html">Projects</a>
+    <a href="everydays.html">Everydays</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+</nav>
+
+  <!-- CONTACT -->
+
+  <main class="contact-page">
+
+    <header class="everydays-header">
+      <h1>EVERYDAYS</h1>
+    </header>
+    <a class="contact-email" href="mailto:gbodhie@outlook.com">
+      gbodhie@outlook.com
+    </a>
+
+  </main>
+
+</body>
+</html>

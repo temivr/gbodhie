@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -24,17 +23,28 @@
 </head>
 
 <body class="intro">
-
+<video id="app-video" autoplay muted loop playsinline>
+  <source src="assets/angel_1.mp4" type="video/mp4">
+</video>
+  <!-- ORIGINAL LOGO INTRO -->
   <canvas id="dot-canvas"></canvas>
 
-  <!-- Navbar -->
+  <!-- LOADING TEXT -->
+  <div id="loading-text">loadedgbodhie</div>
+
+  <!-- NAVBAR -->
   <nav class="navbar">
 
     <div>
       <a href="index.html" class="nav-logo">gbodhie</a>
     </div>
 
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+    <button
+      class="burger"
+      id="burger"
+      aria-label="Open menu"
+      aria-expanded="false"
+    >
       <span></span>
       <span></span>
       <span></span>
@@ -42,19 +52,26 @@
 
     <div class="nav-links" id="nav-links">
 
-      <a href="YOUR-INSTAGRAM-URL" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <!-- LIGHT / DARK TOGGLE -->
+      <button
+        id="toggleBtn"
+        class="theme-toggle"
+        type="button"
+        aria-label="Switch to light mode"
+        title="Switch theme"
+      >
+        <i class="fa-solid fa-sun"></i>
+      </button>
+
+      <a href="https://www.instagram.com/gbodhie/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
         <i class="fa-brands fa-instagram"></i>
       </a>
 
-      <a href="YOUR-LINKEDIN-URL" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-        <i class="fa-brands fa-linkedin-in"></i>
-      </a>
-
-      <a href="YOUR-GITHUB-URL" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+      <a href="https://github.com/gbodhie" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
         <i class="fa-brands fa-github"></i>
       </a>
 
-      <a href="aframe.html" class="vr-link" aria-label="Enter VR experience">
+      <a href="https://vr-rouge-tau.vercel.app/" class="vr-link" aria-label="Enter VR experience">
         <span>VR</span>
       </a>
 
@@ -64,14 +81,13 @@
 
   <main>
 
-    <!-- Landing page -->
     <section id="home" class="landing">
 
       <div class="landing-links">
         <a href="projects.html">PROJECTS</a>
         <a href="everydays.html">EVERYDAYS</a>
-        <a href="#about">ABOUT</a>
-        <a href="#contact">CONTACT</a>
+        <a href="about.html">ABOUT</a>
+        <a href="contact.html">CONTACT</a>
       </div>
 
     </section>
