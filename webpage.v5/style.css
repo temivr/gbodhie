@@ -30,6 +30,7 @@ body {
   z-index: 1;
   pointer-events: none;
 }
+
 /* ORIGINAL LOGO CANVAS */
 
 #dot-canvas {
@@ -223,26 +224,6 @@ body.individual-page .nav-links a:hover {
 body.individual-page .theme-toggle,
 body.individual-page .nav-links .vr-link {
   display: none;
-}
-
-/* BURGER MENU */
-
-.burger {
-  display: none;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 10px;
-  z-index: 30;
-}
-
-.burger span {
-  display: block;
-  width: 26px;
-  height: 2px;
-  background: #ffffff;
-  margin: 6px 0;
-  transition: 0.3s;
 }
 
 /* MAIN CONTENT */
@@ -644,14 +625,81 @@ body.show-site .landing-links {
   color: #111;
 }
 
-/* EVERYDAYS PREVIEW */
+/* EVERYDAYS PREVIEW / CODE DISPLAY */
+
+.everydays-display {
+  width: 100%;
+  min-width: 0;
+  position: sticky;
+  top: 150px;
+}
+
+.everydays-controls {
+  width: 100%;
+  min-height: 48px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+/* CIRCULAR PREVIEW / CODE TOGGLE */
+
+.everydays-vr-toggle {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #007bff;
+  border-radius: 50%;
+  background: #007bff;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+.everydays-vr-toggle:hover {
+  transform: scale(1.08);
+  background: #0069d9;
+}
+
+.everydays-vr-toggle:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.everydays-github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.everydays-github-link:hover {
+  color: #007bff;
+}
+
+/* PREVIEW */
 
 .everydays-preview {
   width: 100%;
   height: 75vh;
   min-height: 500px;
-  position: sticky;
-  top: 150px;
+  position: relative;
   background: #fff;
   overflow: hidden;
   border: 1px solid #ddd;
@@ -664,55 +712,266 @@ body.show-site .landing-links {
   display: block;
 }
 
+/* CODE PANEL */
+
+.everydays-code {
+  width: 100%;
+  height: 75vh;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #333333;
+  background: #111111;
+}
+
+.everydays-code[hidden],
+.everydays-preview[hidden] {
+  display: none;
+}
+
+.code-toolbar {
+  min-height: 55px;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #1b1b1b;
+  border-bottom: 1px solid #333333;
+}
+
+.code-toolbar label {
+  color: #999999;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.code-toolbar select {
+  max-width: 100%;
+  padding: 8px 30px 8px 10px;
+  border: 1px solid #444444;
+  border-radius: 0;
+  outline: none;
+  background: #111111;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.code-toolbar select:focus {
+  border-color: #007bff;
+}
+
+.code-content {
+  flex: 1;
+  width: 100%;
+  margin: 0;
+  padding: 20px;
+  overflow: auto;
+  color: #dddddd;
+  background: #111111;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  tab-size: 2;
+  white-space: pre;
+}
+
+.code-content code {
+  font-family: inherit;
+}
+
+/* ABOUT PAGE */
+
+.about-page {
+  min-height: 100vh;
+  padding: 100px 5% 40px;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 40px;
+  align-items: start;
+  min-height: 70vh;
+}
+
+/* ABOUT ACCORDION */
+
+.about-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.about-item {
+  width: 100%;
+  border-bottom: 1px solid #ccc;
+}
+
+.about-button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  background: transparent;
+  border: none;
+  color: #111;
+  cursor: pointer;
+  text-align: left;
+  font-family: Arial, sans-serif;
+  font-size: 1.2rem;
+}
+
+.about-button i {
+  font-size: 0.7rem;
+  transition: transform 0.25s ease;
+}
+
+.about-item.active .about-button i {
+  transform: rotate(45deg);
+}
+
+/* RIGHT-HAND TEXT */
+
+.about-text {
+  display: none;
+  width: 100%;
+  min-height: 300px;
+  color: #111;
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+}
+
+.about-text.active {
+  display: block;
+}
+
+.about-text h2 {
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.about-text p {
+  max-width: 650px;
+  margin-bottom: 18px;
+}
+
+.about-text a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* CONTACT PAGE */
+
+.contact-page {
+  min-height: 100vh;
+  padding: 100px 5% 40px;
+}
+
+.contact-page .software-header {
+  position: relative;
+  top: auto;
+  z-index: 10;
+  background: #000000;
+  padding: 20px 0;
+  margin: 0;
+}
+
+.contact-email {
+  display: inline-block;
+  margin-top: 20px;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.contact-email:hover {
+  opacity: 0.5;
+}
+
+.contact-page .about-content {
+  min-height: calc(100vh - 140px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.contact-page .contact-email {
+  margin-top: 0;
+}
+
 /* MOBILE LAYOUT */
 
 @media (max-width: 600px) {
 
   .navbar {
-    height: 80px;
-    padding: 0 20px;
+    height: 115px;
+    padding: 12px 20px;
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 12px;
   }
 
   .nav-logo {
     font-size: 23px;
   }
 
-  .burger {
-    display: block;
-  }
+  /* MOBILE NAVIGATION CAROUSEL */
 
   .nav-links {
-    display: none;
-    position: absolute;
-    top: 80px;
-    left: 0;
-    width: 100%;
-    padding: 25px 20px;
-    background: #000000;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 25px;
-  }
-
-  .nav-links.active {
     display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    min-width: 0;
+    gap: 25px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
   }
 
-  .nav-links a {
-    font-size: 18px;
+  .nav-links::-webkit-scrollbar {
+    display: none;
   }
 
-  .nav-links a,
-  .theme-toggle {
-    width: 36px;
-    height: 36px;
-    min-width: 36px;
-    min-height: 36px;
+  body.individual-page .nav-links a {
+    display: inline-block;
+    flex: 0 0 auto;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: #ffffff;
     font-size: 15px;
   }
 
+  body.individual-page .nav-links a:hover {
+    background: transparent;
+    border: none;
+    color: #007bff;
+    opacity: 1;
+  }
+
   .landing {
-    padding: 100px 20px 40px;
+    padding: 130px 20px 40px;
   }
 
   .landing-links {
@@ -720,7 +979,7 @@ body.show-site .landing-links {
   }
 
   .work-section {
-    padding: 100px 20px 40px;
+    padding: 130px 20px 40px;
   }
 
   .figma-container {
@@ -732,11 +991,11 @@ body.show-site .landing-links {
   }
 
   .software-page {
-    padding: 80px 20px 30px;
+    padding: 115px 20px 30px;
   }
 
   .software-header {
-    top: 80px;
+    top: 115px;
   }
 
   .software-content {
@@ -782,11 +1041,11 @@ body.show-site .landing-links {
   }
 
   .everydays-page {
-    padding: 80px 20px 30px;
+    padding: 115px 20px 30px;
   }
 
   .everydays-header {
-    top: 80px;
+    top: 115px;
     padding: 15px 0;
   }
 
@@ -799,6 +1058,11 @@ body.show-site .landing-links {
     width: 100%;
   }
 
+  .everydays-display {
+    position: relative;
+    top: auto;
+  }
+
   .everydays-preview {
     position: relative;
     top: auto;
@@ -807,6 +1071,65 @@ body.show-site .landing-links {
     border-radius: 18px;
     border: 1px solid #ddd;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  }
+
+  .everydays-code {
+    height: 65vh;
+    min-height: 400px;
+  }
+
+  .code-content {
+    padding: 15px;
+    font-size: 12px;
+  }
+
+  .about-page {
+    padding: 115px 20px 30px;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .about-list {
+    width: 100%;
+  }
+
+  .about-button {
+    padding: 17px 0;
+  }
+
+  .about-text {
+    min-height: 250px;
+  }
+
+  .contact-page {
+    padding: 115px 20px 30px;
+  }
+
+  .everydays-controls {
+    gap: 10px;
+  }
+
+  .everydays-vr-toggle {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  .everydays-github-link {
+    font-size: 12px;
+  }
+
+  .code-toolbar {
+    padding: 10px;
+  }
+
+  .code-toolbar select {
+    min-width: 0;
+    flex: 1;
   }
 }
 
@@ -857,10 +1180,6 @@ body.light .landing-links a {
 
 body.light .work-section h1 {
   color: #000000;
-}
-
-body.light .burger span {
-  background: #000000;
 }
 
 body.light .software-header {
@@ -944,119 +1263,84 @@ body.light .everydays-list .day-item.active .day-button {
   color: #111111;
 }
 
+/* EVERYDAYS CODE VIEW LIGHT MODE */
+
+body.light .everydays-vr-toggle,
+body.light .everydays-vr-toggle:hover {
+  background: #007bff;
+  border-color: #007bff;
+  color: #ffffff;
+}
+
+body.light .everydays-github-link {
+  color: #111111;
+}
+
+body.light .everydays-code {
+  background: #f5f5f5;
+  border-color: #dddddd;
+}
+
+body.light .code-toolbar {
+  background: #eeeeee;
+  border-bottom-color: #dddddd;
+}
+
+body.light .code-toolbar label {
+  color: #555555;
+}
+
+body.light .code-toolbar select {
+  background: #ffffff;
+  color: #111111;
+  border-color: #cccccc;
+}
+
+body.light .code-content {
+  background: #f5f5f5;
+  color: #222222;
+}
+
+/* ABOUT LIGHT MODE */
+
+body.light .about-button {
+  color: #111111;
+}
+
+body.light .about-text {
+  color: #111111;
+}
+
+/* CONTACT LIGHT MODE */
+
+body.light .contact-email {
+  color: #000000;
+}
+
 /* MOBILE LIGHT MODE NAVIGATION */
 
 @media (max-width: 600px) {
 
   body.light .nav-links {
-    background: #ffffff;
+    background: transparent;
+    border: none;
   }
 
+  body.light .nav-links a {
+    color: #000000;
+  }
+
+  body.light .nav-links a:hover {
+    color: #007bff;
+  }
 }
-.about-page {
-      min-height: 100vh;
-      padding: 100px 5% 40px;
-    }
 
-    .about-content {
-      display: grid;
-      grid-template-columns: 260px 1fr;
-      gap: 40px;
-      align-items: start;
-      min-height: 70vh;
-    }
+/* LANDING DESCRIPTION */
 
-    /* ACCORDION */
-
-    .about-list {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-    }
-
-    .about-item {
-      width: 100%;
-      border-bottom: 1px solid #ccc;
-    }
-
-    .about-button {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 0;
-      background: transparent;
-      border: none;
-      color: #111;
-      cursor: pointer;
-      text-align: left;
-      font-family: Arial, sans-serif;
-      font-size: 1.2rem;
-    }
-
-    .about-button i {
-      font-size: 0.7rem;
-      transition: transform 0.25s ease;
-    }
-
-    .about-item.active .about-button i {
-      transform: rotate(45deg);
-    }
-
-    /* RIGHT-HAND TEXT */
-
-    .about-text {
-      display: none;
-      width: 100%;
-      min-height: 300px;
-      color: #111;
-      font-family: Arial, sans-serif;
-      line-height: 1.7;
-    }
-
-    .about-text.active {
-      display: block;
-    }
-
-    .about-text h2 {
-      font-size: 1.5rem;
-      font-weight: 400;
-      margin-bottom: 20px;
-    }
-
-    .about-text p {
-      max-width: 650px;
-      margin-bottom: 18px;
-    }
-
-    .about-text a {
-      color: inherit;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    /* MOBILE */
-
-    @media (max-width: 600px) {
-
-      .about-page {
-        padding: 80px 20px 30px;
-      }
-
-      .about-content {
-        grid-template-columns: 1fr;
-        gap: 25px;
-      }
-
-      .about-list {
-        width: 100%;
-      }
-
-      .about-button {
-        padding: 17px 0;
-      }
-
-      .about-text {
-        min-height: 250px;
-      }
-    }
+.landing-description {
+  margin-top: 5px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #ffffff;
+}

@@ -256,44 +256,6 @@ if (canvas) {
 
 
 /* ========================================
-   BURGER NAVIGATION
-======================================== */
-
-const burger = document.getElementById("burger");
-const navLinks = document.getElementById("nav-links");
-
-if (burger && navLinks) {
-
-  burger.addEventListener("click", () => {
-
-    const isOpen = navLinks.classList.toggle("active");
-
-    burger.setAttribute("aria-expanded", isOpen);
-
-    burger.setAttribute(
-      "aria-label",
-      isOpen ? "Close menu" : "Open menu"
-    );
-
-  });
-
-  navLinks.querySelectorAll("a").forEach(link => {
-
-    link.addEventListener("click", () => {
-
-      navLinks.classList.remove("active");
-
-      burger.setAttribute("aria-expanded", "false");
-      burger.setAttribute("aria-label", "Open menu");
-
-    });
-
-  });
-
-}
-
-
-/* ========================================
    EVERYDAYS ACCORDION
 ======================================== */
 
@@ -401,6 +363,233 @@ dayItems.forEach(day => {
   });
 
 });
+
+
+/* ========================================
+   EVERYDAYS PREVIEW / CODE TOGGLE
+======================================== */
+
+const previewToggle = document.getElementById("everydays-view-toggle");
+
+const previewPanel = document.querySelector(".everydays-preview");
+const codePanel = document.getElementById("everydays-code");
+
+const codeFileSelect = document.getElementById("code-file-select");
+const codeContent = document.getElementById("everydays-code-content");
+
+const githubOwner = "gbodhie";
+const githubRepository = "VR";
+
+let githubFilesLoaded = false;
+let githubFileContents = new Map();
+
+
+function showEverydaysView(view) {
+
+  if (!previewPanel || !codePanel || !previewToggle) {
+    return;
+  }
+
+  const showPreview = view === "preview";
+
+  previewPanel.hidden = !showPreview;
+  codePanel.hidden = showPreview;
+
+  // The button always shows the view you can switch TO.
+  previewToggle.querySelector("span").textContent =
+    showPreview ? "CODE" : "VIEW";
+
+  previewToggle.setAttribute(
+    "aria-label",
+    showPreview ? "Switch to code view" : "Switch to preview"
+  );
+
+  previewToggle.setAttribute(
+    "aria-pressed",
+    String(!showPreview)
+  );
+
+  if (!showPreview && !githubFilesLoaded) {
+    loadGithubFiles();
+  }
+
+}
+
+
+if (previewToggle && previewPanel && codePanel) {
+
+  // Start with preview visible and CODE on the button.
+  showEverydaysView("preview");
+
+  previewToggle.addEventListener("click", () => {
+
+    const showingPreview = !previewPanel.hidden;
+
+    showEverydaysView(
+      showingPreview ? "code" : "preview"
+    );
+
+  });
+
+}
+
+
+/* ========================================
+   LOAD GITHUB REPOSITORY FILES
+======================================== */
+
+async function loadGithubFiles() {
+
+  if (!codeFileSelect || !codeContent) {
+    return;
+  }
+
+  codeFileSelect.innerHTML = "";
+  codeContent.textContent = "Loading repository files...";
+
+  try {
+
+    const repositoryResponse = await fetch(
+      `https://api.github.com/repos/${githubOwner}/${githubRepository}`
+    );
+
+    if (!repositoryResponse.ok) {
+      throw new Error("Could not access the GitHub repository.");
+    }
+
+    const repositoryData = await repositoryResponse.json();
+
+    const defaultBranch = repositoryData.default_branch;
+
+    const treeResponse = await fetch(
+      `https://api.github.com/repos/${githubOwner}/${githubRepository}/git/trees/${defaultBranch}?recursive=1`
+    );
+
+    if (!treeResponse.ok) {
+      throw new Error("Could not retrieve the repository file list.");
+    }
+
+    const treeData = await treeResponse.json();
+
+    if (treeData.truncated) {
+      throw new Error("The repository contains too many files to list.");
+    }
+
+    const allowedExtensions = [
+      ".html",
+      ".htm",
+      ".css",
+      ".js",
+      ".jsx",
+      ".ts",
+      ".tsx",
+      ".json",
+      ".md",
+      ".txt",
+      ".xml",
+      ".svg"
+    ];
+
+    const files = treeData.tree.filter(file => {
+
+      if (file.type !== "blob") return false;
+
+      return allowedExtensions.some(extension =>
+        file.path.toLowerCase().endsWith(extension)
+      );
+
+    });
+
+    if (files.length === 0) {
+      throw new Error("No supported source files were found.");
+    }
+
+    files.sort((a, b) => a.path.localeCompare(b.path));
+
+    codeFileSelect.innerHTML = "";
+
+    files.forEach(file => {
+
+      const option = document.createElement("option");
+
+      option.value = file.path;
+      option.textContent = file.path;
+
+      codeFileSelect.appendChild(option);
+
+    });
+
+    githubFilesLoaded = true;
+
+    await loadGithubFile(
+      files[0].path,
+      defaultBranch
+    );
+
+    codeFileSelect.addEventListener("change", () => {
+
+      loadGithubFile(
+        codeFileSelect.value,
+        defaultBranch
+      );
+
+    });
+
+  } catch (error) {
+
+    codeContent.textContent =
+      `${error.message}\n\nYou can view the repository directly here:\nhttps://github.com/gbodhie/VR`;
+
+    codeFileSelect.innerHTML =
+      '<option value="">Unable to load files</option>';
+
+  }
+
+}
+
+
+/* ========================================
+   DISPLAY SELECTED GITHUB FILE
+======================================== */
+
+async function loadGithubFile(filePath, branch) {
+
+  if (!filePath || !codeContent) {
+    return;
+  }
+
+  codeContent.textContent = "Loading file...";
+
+  try {
+
+    const encodedPath = filePath
+      .split("/")
+      .map(part => encodeURIComponent(part))
+      .join("/");
+
+    const rawUrl =
+      `https://raw.githubusercontent.com/${githubOwner}/${githubRepository}/${branch}/${encodedPath}`;
+
+    const response = await fetch(rawUrl);
+
+    if (!response.ok) {
+      throw new Error("Could not load this source file.");
+    }
+
+    const sourceCode = await response.text();
+
+    githubFileContents.set(filePath, sourceCode);
+
+    codeContent.textContent = sourceCode;
+
+  } catch (error) {
+
+    codeContent.textContent =
+      `${error.message}\n\nOpen the file on GitHub:\nhttps://github.com/${githubOwner}/${githubRepository}/blob/${branch}/${filePath}`;
+
+  }
+
+}
 
 
 /* ========================================
